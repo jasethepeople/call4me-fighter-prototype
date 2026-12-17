@@ -1,0 +1,31 @@
+PROTOTYPE EVIDENCE — run on Contabo (vmi3807810, 77.216.172.96)
+Directory: /opt/phone-human-prototype/  (fighter.py, simulate.py)
+Python 3.12.3. Date: 2026-12-12, ~16:59 MST (23:59:22 UTC in log lines).
+
+=== SIMULATION (synthetic Telnyx events through the real state machine) ===
+A) HUMAN PATH OK — dtmf plan sent, disclosure spoken first, polite close, hangup. outcome = human_reached
+B) AUTH WALL OK — fighter stopped at the wall, zero digits sent in reply to the auth prompt, outcome = auth_wall
+C) TIMEOUT OK — vigil cap enforced at 1200 s, outcome = timeout
+SIMULATION: all 3 scenarios passed.
+
+Note: the first simulation run FAILED scenario B's original assertion —
+the log showed the fighter had sent the level-2 menu digit BEFORE hearing
+the level-2 prompt (normal navigation order), and the assertion wrongly
+demanded it hadn't. The fighter's actual behavior at the wall was correct
+(stop, speak close, hangup, no digits in reply). The assertion was fixed
+to test the real safety property and all 3 scenarios then passed. The
+failure and the fix are both part of this record.
+
+=== DIAL GUARD (real dial entry point, no key configured) ===
+TELNYX_API_KEY present: False | CONNECTION_ID present: False | FROM present: False | WEBHOOK_BASE present: False
+REFUSING TO DIAL: missing Telnyx configuration. No call placed, $0 spent.
+dial exit=2
+
+=== CREDENTIAL PRESENCE CHECKS (values never printed) ===
+Foundry ~/sentinel-sip/.env: TELNYX_API_KEY length 0, TELNYX_PUBLIC_KEY
+length 0, PASS_THROUGH_TARGET length 0 (checked live 2026-12-12).
+All Logins sheet row 500 (telnyx.com): login jasonclarkagain@gmail.com,
+"Sign in with Google — no separate password" — no API key recorded.
+Contabo /opt: no TELNYX entries in any app env file.
+Workspace lookup-core / sentinel trees: TELNYX_API_KEY appears only as
+code (env-var references), never as a stored value.
